@@ -5,7 +5,7 @@
     "homepage": "https://github.com/jetwitaussi/PHT",
     "license": "Beerware",
     "require": {
-        "php": ">=5.3",
+        "php": ">=8.3",
         "ext-curl": "*",
         "ext-dom": "*",
         "ext-libxml": "*",
@@ -15,7 +15,10 @@
     },
     "autoload": {
         "psr-4": {
-            "PHT\\": "PHT"
+            "PHT\\": "src/"
         }
+    },
+    "require-dev": {
+        "rector/rector": "^2.5"
     }
 }
