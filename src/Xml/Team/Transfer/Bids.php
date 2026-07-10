@@ -71,25 +71,37 @@ class Bids extends Xml\File
      */
     public function getBid($index): ?\PHT\Xml\Player\Bid
     {
-        $index = round($index);
-        if ($index >= Config\Config::$forIndex && $index < $this->getBidNumber() + Config\Config::$forIndex) {
+        $index = (int)round($index);
+        
+        if ($index >= Config\Config::$forIndex && $index < ($this->getBidNumber() + Config\Config::$forIndex)) {
             $index -= Config\Config::$forIndex;
             $xpath = new \DOMXPath($this->getXml());
-            $bid = new \DOMDocument('1.0', 'UTF-8');
+            
             if ($this->type === null) {
                 $nodeList = $xpath->query('//BidItem');
-                $type = $nodeList->item($index)->parentNode->getAttribute('TrackingTypeID');
+                $node = $nodeList?->item($index);
+                $type = $node?->parentNode?->attributes?->getNamedItem('TrackingTypeID')?->nodeValue;
             } else {
                 $nodeList = $xpath->query('//BidItems[@TrackingTypeID="' . $this->type . '"]/BidItem');
+                $node = $nodeList?->item($index);
                 $type = $this->type;
             }
-            $nodeList->item($index)->appendChild(new \DOMNode('Type', $type));
-            $bid->appendChild($bid->importNode($nodeList->item($index), true));
+
+            if ($node === null) {
+                return null;
+            }
+
+            $doc = $node->ownerDocument;
+            $typeNode = $doc->createElement('Type', (string)$type);
+            $node->appendChild($typeNode);
+            
+            $bid = new \DOMDocument('1.0', 'UTF-8');
+            $bid->appendChild($bid->importNode($node, true));
+            
             return new Xml\Player\Bid($bid);
         }
         return null;
     }
-
     /**
      * Return iterator of bid objects
      *
@@ -98,25 +110,30 @@ class Bids extends Xml\File
     public function getBids()
     {
         $xpath = new \DOMXPath($this->getXml());
-        $bid = new \DOMDocument('1.0', 'UTF-8');
+        $bidDoc = new \DOMDocument('1.0', 'UTF-8');
+        
         if ($this->type === null) {
             $nodeList = $xpath->query('//BidItem');
-            for ($i = 0; $i < $nodeList->length; $i++) {
-                $nodeList->item($i)->appendChild(new \DOMNode('Type', $nodeList->item($i)->parentNode->getAttribute('TrackingTypeID')));
+            foreach ($nodeList as $node) {
+                $trackingType = $node?->parentNode?->attributes?->getNamedItem('TrackingTypeID')?->nodeValue;
+                $typeNode = $bidDoc->createElement('Type', (string)$trackingType);
+                $node->appendChild($typeNode);
             }
         } else {
             $nodeList = $xpath->query('//BidItems[@TrackingTypeID="' . $this->type . '"]/BidItem');
-            for ($i = 0; $i < $nodeList->length; $i++) {
-                $nodeList->item($i)->appendChild(new \DOMNode('Type', $this->type));
+            foreach ($nodeList as $node) {
+                $typeNode = $bidDoc->createElement('Type', (string)$this->type);
+                $node->appendChild($typeNode);
             }
         }
-        for ($i = 0; $i < $nodeList->length; $i++) {
-            $bid->appendChild($bid->importNode($nodeList->item($i), true));
+
+        foreach ($nodeList as $node) {
+            $importedNode = $bidDoc->importNode($node, true);
+            $bidDoc->appendChild($importedNode);
         }
-        $nodes = $bid->getElementsByTagName('BidItem');
-        /** @var \PHT\Xml\Player\Bid[] $data */
-        $data = new Utils\XmlIterator($nodes, 'Xml\Player\Bid');
-        return $data;
+
+        $nodes = $bidDoc->getElementsByTagName('BidItem');
+        return new Utils\XmlIterator($nodes, 'Xml\Player\Bid');
     }
 
     /**

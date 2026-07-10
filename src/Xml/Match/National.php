@@ -19,14 +19,23 @@ use PHT\Wrapper;
 
 class National extends Xml\Base
 {
+
+    /**
+     * @var bool
+     */
+    private $isU20;
+
     /**
      * @param \DOMDocument $xml
+     * @param bool $isU20
      */
-    public function __construct($xml)
+    public function __construct($xml, bool $isU20 = false)
     {
         $this->xmlText = $xml->saveXML();
         $this->xml = $xml;
+        $this->isU20 = $isU20;
     }
+
 
     /**
      * Return match id

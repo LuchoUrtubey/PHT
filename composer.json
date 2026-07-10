@@ -17,8 +17,5 @@
         "psr-4": {
             "PHT\\": "src/"
         }
-    },
-    "require-dev": {
-        "rector/rector": "^2.5"
     }
 }

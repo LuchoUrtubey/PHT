@@ -11,7 +11,7 @@
  *          this stuff is worth it, you can buy me a beer in return.
  */
 
-namespace PHT\Xml\World\Worldcup;
+namespace PHT\Xml\World\WorldCup;
 
 use PHT\Xml;
 use PHT\Wrapper;

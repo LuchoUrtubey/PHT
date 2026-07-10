@@ -60,15 +60,27 @@ class Auth
         uksort($params, strcmp(...));
         $log->debug("[NETWORK] Query params:", $params);
         $url = Request::buildOauthUrl(Url::OAUTH_SERVER . Url::REQUEST_URL, $params);
-        $oauth_token = $oauth_token_secret = null;
+        
         $return = Request::fetchUrl($url, false);
-        $result = explode('&', $return);
-        foreach ($result as $val) {
-            $t = explode('=', $val);
-            ${$t[0]} = urldecode($t[1]);
+        parse_str($return, $parsed);
+
+        if (!empty($parsed['oauth_token']) && !empty($parsed['oauth_token_secret'])) {
+            $authData = new \PHT\Config\AuthData();
+            $authData->temporaryToken = $parsed['oauth_token'];
+            $authData->temporaryTokenSecret = $parsed['oauth_token_secret'];
+            
+            $urlParams = ['oauth_token' => $parsed['oauth_token']];
+            if ($scope !== null) {
+                $urlParams['scope'] = $scope;
+            }
+            $authData->url = Request::buildOauthUrl(Url::OAUTH_SERVER . $authPage, $urlParams);
+            
+            return $authData;
         }
-        $log->error('[OAUTH] No request token received');
+
+        $log->error('[OAUTH] No request token received. Raw: ' . $return);
         return false;
+    
     }
 
     /**
@@ -93,15 +105,21 @@ class Auth
         uksort($params, strcmp(...));
         $log->debug("[NETWORK] Query params:", $params);
         $url = Request::buildOauthUrl(Url::OAUTH_SERVER . Url::ACCESS_URL, $params);
-        $oauth_token = $oauth_token_secret = null;
+        
         $return = Request::fetchUrl($url, false);
-        $result = explode('&', $return);
-        foreach ($result as $val) {
-            $t = explode('=', $val);
-            ${$t[0]} = urldecode($t[1]);
+        parse_str($return, $parsed);
+
+        if (!empty($parsed['oauth_token']) && !empty($parsed['oauth_token_secret'])) {
+            $authData = new \PHT\Config\AuthData();
+            $authData->oauthToken = $parsed['oauth_token'];
+            $authData->oauthTokenSecret = $parsed['oauth_token_secret'];
+            
+            return $authData;
         }
-        $log->error('[OAUTH] No access token received');
+
+        $log->error('[OAUTH] No access token received. Raw: ' . $return);
         return false;
+
     }
 
     /**

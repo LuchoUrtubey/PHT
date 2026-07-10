@@ -40,7 +40,7 @@ class XmlIterator implements \Iterator
     /**
      * @return mixed
      */
-    public function current()
+    public function current(): mixed
     {
         $node = new \DOMDocument('1.0', 'UTF-8');
         $node->appendChild($node->importNode($this->nodes->item($this->item), true));
@@ -53,7 +53,7 @@ class XmlIterator implements \Iterator
     /**
      * @return integer
      */
-    public function key()
+    public function key(): int
     {
         return $this->item;
     }
@@ -71,7 +71,7 @@ class XmlIterator implements \Iterator
     /**
      * @return boolean
      */
-    public function valid()
+    public function valid(): bool
     {
         return $this->item < $this->nodes->length;
     }

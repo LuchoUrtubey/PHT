@@ -123,7 +123,7 @@ class Request
         $endTime = microtime(true);
         $log->debug("[NETWORK] Fetch done in: " . ($endTime - $startTime));
         $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
+        
         if ($check === true) {
             self::checkXmlData($xmlData, $httpCode);
         }
@@ -269,7 +269,6 @@ class Request
         $endTime = microtime(true);
         $log->debug("[NETWORK] Fetch done in: " . ($endTime - $startTime));
         $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
         $online = (int)$code === 200;
         if (!$online) {
             $log->critical('[NETWORK] CHPP server seems down (' . $code . ')');

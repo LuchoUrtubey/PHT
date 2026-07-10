@@ -11,7 +11,7 @@
  *          this stuff is worth it, you can buy me a beer in return.
  */
 
-namespace PHT\Xml\World\Worldcup;
+namespace PHT\Xml\World\WorldCup;
 
 use PHT\Xml;
 use PHT\Config;
@@ -62,9 +62,9 @@ class Group extends Xml\Base
      * Return worldcup team object
      *
      * @param integer $index
-     * @return \PHT\Xml\World\Worldcup\Team
+     * @return \PHT\Xml\World\WorldCup\Team
      */
-    public function getTeam($index): ?\PHT\Xml\World\Worldcup\Team
+    public function getTeam($index): ?\PHT\Xml\World\WorldCup\Team
     {
         $index = round($index);
         if ($index >= Config\Config::$forIndex && $index < $this->getTeamNumber() + Config\Config::$forIndex) {
@@ -81,14 +81,14 @@ class Group extends Xml\Base
     /**
      * Return iterator of worldcup team objects
      *
-     * @return \PHT\Xml\World\Worldcup\Team[]
+     * @return \PHT\Xml\World\WorldCup\Team[]
      */
     public function getTeams()
     {
         $xpath = new \DOMXPath($this->getXml());
         $nodeList = $xpath->query('//Team');
-        /** @var \PHT\Xml\World\Worldcup\Team[] $data */
-        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\Worldcup\Team::class);
+        /** @var \PHT\Xml\World\WorldCup\Team[] $data */
+        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\WorldCup\Team::class);
         return $data;
     }
 }

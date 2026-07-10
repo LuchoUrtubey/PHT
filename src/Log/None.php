@@ -15,6 +15,12 @@ namespace PHT\Log;
 
 class None extends AbstractLogger
 {
+    /** @phpstan-ignore-next-line */
+    public function __construct(int $_level = 0) 
+    {
+    
+    }
+
     /**
      * Perform log action
      *

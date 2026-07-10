@@ -17,7 +17,7 @@ use PHT\Xml;
 use PHT\Config;
 use PHT\Utils;
 
-class Worldcup extends Xml\File
+class WorldCup extends Xml\File
 {
     /**
      * @param string $xml
@@ -85,9 +85,9 @@ class Worldcup extends Xml\File
      * Return worldcup team object
      *
      * @param integer $index
-     * @return \PHT\Xml\World\Worldcup\Team
+     * @return \PHT\Xml\World\WorldCup\Team
      */
-    public function getTeam($index): ?\PHT\Xml\World\Worldcup\Team
+    public function getTeam($index): ?\PHT\Xml\World\WorldCup\Team
     {
         $index = round($index);
         if ($index >= Config\Config::$forIndex && $index < $this->getTeamNumber() + Config\Config::$forIndex) {
@@ -96,7 +96,7 @@ class Worldcup extends Xml\File
             $nodeList = $xpath->query('//WorldCupScores/Team');
             $team = new \DOMDocument('1.0', 'UTF-8');
             $team->appendChild($team->importNode($nodeList->item($index), true));
-            return new Worldcup\Team($team);
+            return new WorldCup\Team($team);
         }
         return null;
     }
@@ -104,14 +104,14 @@ class Worldcup extends Xml\File
     /**
      * Return iterator of worldcup team objects
      *
-     * @return \PHT\Xml\World\Worldcup\Team[]
+     * @return \PHT\Xml\World\WorldCup\Team[]
      */
     public function getTeams()
     {
         $xpath = new \DOMXPath($this->getXml());
         $nodeList = $xpath->query('//WorldCupScores/Team');
-        /** @var \PHT\Xml\World\Worldcup\Team[] $data */
-        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\Worldcup\Team::class);
+        /** @var \PHT\Xml\World\WorldCup\Team[] $data */
+        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\WorldCup\Team::class);
         return $data;
     }
 
@@ -129,7 +129,7 @@ class Worldcup extends Xml\File
      * Return worldcup round object
      *
      * @param integer $index
-     * @return \PHT\Xml\World\Worldcup\Round
+     * @return \PHT\Xml\World\WorldCup\Round
      */
     public function getRound($index): ?\PHT\Xml\World\WorldCup\Round
     {
@@ -148,14 +148,14 @@ class Worldcup extends Xml\File
     /**
      * Return iterator of worldcup round objects
      *
-     * @return \PHT\Xml\World\Worldcup\Round[]
+     * @return \PHT\Xml\World\WorldCup\Round[]
      */
     public function getRounds()
     {
         $xpath = new \DOMXPath($this->getXml());
         $nodeList = $xpath->query('//Round');
-        /** @var \PHT\Xml\World\Worldcup\Round[] $data */
-        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\Worldcup\Round::class);
+        /** @var \PHT\Xml\World\WorldCup\Round[] $data */
+        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\WorldCup\Round::class);
         return $data;
     }
 
@@ -173,9 +173,9 @@ class Worldcup extends Xml\File
      * Return worldcup group object
      *
      * @param integer $index
-     * @return \PHT\Xml\World\Worldcup\Group
+     * @return \PHT\Xml\World\WorldCup\Group
      */
-    public function getGroup($index): ?\PHT\Xml\World\Worldcup\Group
+    public function getGroup($index): ?\PHT\Xml\World\WorldCup\Group
     {
         $index = round($index);
         if ($index >= Config\Config::$forIndex && $index < $this->getGroupNumber() + Config\Config::$forIndex) {
@@ -184,7 +184,7 @@ class Worldcup extends Xml\File
             $nodeList = $xpath->query('//Group');
             $group = new \DOMDocument('1.0', 'UTF-8');
             $group->appendChild($group->importNode($nodeList->item($index), true));
-            return new Worldcup\Group($group);
+            return new WorldCup\Group($group);
         }
         return null;
     }
@@ -192,14 +192,14 @@ class Worldcup extends Xml\File
     /**
      * Return iterator of worldcup team objects
      *
-     * @return \PHT\Xml\World\Worldcup\Group[]
+     * @return \PHT\Xml\World\WorldCup\Group[]
      */
     public function getGroups()
     {
         $xpath = new \DOMXPath($this->getXml());
         $nodeList = $xpath->query('//Group');
-        /** @var \PHT\Xml\World\Worldcup\Group[] $data */
-        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\Worldcup\Group::class);
+        /** @var \PHT\Xml\World\WorldCup\Group[] $data */
+        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\WorldCup\Group::class);
         return $data;
     }
 }

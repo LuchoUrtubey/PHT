@@ -11,7 +11,7 @@
  *          this stuff is worth it, you can buy me a beer in return.
  */
 
-namespace PHT\Xml\World\Worldcup;
+namespace PHT\Xml\World\WorldCup;
 
 use PHT\Xml;
 use PHT\Config;
@@ -117,9 +117,9 @@ class Matches extends Xml\File
      * Return worldcup round object
      *
      * @param integer $index
-     * @return \PHT\Xml\World\Worldcup\Round
+     * @return \PHT\Xml\World\WorldCup\Round
      */
-    public function getRound($index): ?\PHT\Xml\World\Worldcup\Round
+    public function getRound($index): ?\PHT\Xml\World\WorldCup\Round
     {
         $index = round($index);
         if ($index >= Config\Config::$forIndex && $index < $this->getRoundNumber() + Config\Config::$forIndex) {
@@ -136,14 +136,14 @@ class Matches extends Xml\File
     /**
      * Return iterator of worldcup round objects
      *
-     * @return \PHT\Xml\World\Worldcup\Round[]
+     * @return \PHT\Xml\World\WorldCup\Round[]
      */
     public function getRounds()
     {
         $xpath = new \DOMXPath($this->getXml());
         $nodeList = $xpath->query('//Round');
-        /** @var \PHT\Xml\World\Worldcup\Round[] $data */
-        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\Worldcup\Round::class);
+        /** @var \PHT\Xml\World\WorldCup\Round[] $data */
+        $data = new Utils\XmlIterator($nodeList, \PHT\Xml\World\WorldCup\Round::class);
         return $data;
     }
 }

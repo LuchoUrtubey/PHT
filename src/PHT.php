@@ -1117,7 +1117,7 @@ class PHT extends Config\Base
             $params['cupID'] = $cupId;
         }
         $url = Network\Request::buildUrl($params);
-        return new Xml\World\Worldcup(Network\Request::fetchUrl($url));
+        return new Xml\World\WorldCup(Network\Request::fetchUrl($url));
     }
 
     /**
@@ -1138,7 +1138,7 @@ class PHT extends Config\Base
             $params['matchRound'] = $matchRound;
         }
         $url = Network\Request::buildUrl($params);
-        return new Xml\World\Worldcup\Matches(Network\Request::fetchUrl($url));
+        return new Xml\World\WorldCup\Matches(Network\Request::fetchUrl($url));
     }
 
     /**

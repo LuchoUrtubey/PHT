@@ -22,6 +22,12 @@ class AuthData
     public $temporaryToken;
 
     /**
+     *
+     * @var string Temporary token secret
+     */
+    public $temporaryTokenSecret;
+
+    /**
      * @var string Hattrick auth url to redirect user
      */
     public $url;
